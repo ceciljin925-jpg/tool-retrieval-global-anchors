@@ -1,0 +1,10 @@
+{
+  "completed_at": "2026-11-30T20:33:35.911242+00:00",
+  "scientific_cells": 60,
+  "reused_models": 20,
+  "reused_evals": 100,
+  "models_registry_sha256": "7f7e469fa89cadeae198361e59544905bac668b31349baf5fdc8191794c5c422",
+  "evaluation_complete_sha256": "b444f9e8ec34d10b218b0cd6b66d0af72411ccf6c768db3c80bcf5e80ba77320",
+  "analysis_complete_sha256": "5d0ae7e5e1e186386eac89e2b80ade0b726008d9da5d4de5bb7fc4c91585fb82",
+  "next": "Run collect command to produce the verified return ZIP."
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "tests_run": 3,
+  "torch_checked": false
+}
+
+test_determinism_and_summary (__main__.TestTmlrMaskAndRandomMatched.test_determinism_and_summary) ... ok
+test_inbatch_mask_precedence (__main__.TestTmlrMaskAndRandomMatched.test_inbatch_mask_precedence) ... ok
+test_random_matched_exact_count_and_mask_safety (__main__.TestTmlrMaskAndRandomMatched.test_random_matched_exact_count_and_mask_safety) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

@@ -1,0 +1,11 @@
+{
+  "completed_at": "2026-11-30T20:33:35.799023+00:00",
+  "status": "COMPLETE_REBUILT",
+  "files": {
+    "cells_all_datasets.csv": "664b4d496fecda9599b806679b666a37418cf23940cf379f755c360e742f2228",
+    "contrasts_all_datasets.csv": "4cfb37cb216acb6881ead24588f03e7b194269e0d80a80e282d4f61c35f892de",
+    "per_seed_contrasts.csv": "7c02039feb6215073e624cbb4d0c8426d89fb3863fbdf64cbc7a61246fe82c8f",
+    "reference_baselines_mcp.csv": "db03d9bcd3c67a36b9c613b9579191df68235de0faac680c875880832dfab6b2",
+    "summary.json": "bb3127059237e3f21607a4b6117d058e79bfe9a7c8eaf1f002f1587f8c85350b"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "external_eval_specs_v1",
+  "branch": "PRIMARY_LIVE_MULTIPLE_CONFIRMATION",
+  "selection": "only original development; external scores unopened until root final_lock.json binds all checkpoints and statistics",
+  "datasets": {
+    "bfcl_live_multiple": {
+      "role": "primary_external",
+      "primary_metric": "mrr",
+      "secondary": [
+        "top1_accuracy"
+      ],
+      "mrr_cutoff": null,
+      "candidate_policy": "native_menu",
+      "tie_break": "candidate_tie_break_keys ascending",
+      "point_estimate": "query_weighted",
+      "uncertainty": "paired seed and frozen group blocks",
+      "sensitivity": "uniform_group_weighted"
+    },
+    "bfcl_multiple": {
+      "role": "secondary_external",
+      "primary_metric": "mrr",
+      "secondary": [
+        "top1_accuracy"
+      ],
+      "mrr_cutoff": null,
+      "candidate_policy": "native_menu",
+      "tie_break": "candidate_tie_break_keys ascending"
+    },
+    "bfcl_parallel_multiple": {
+      "role": "exploratory_multi_positive",
+      "metrics": [
+        "mrr",
+        "average_precision",
+        "macro_recall@1",
+        "top1_hit"
+      ],
+      "mrr_cutoff": null,
+      "candidate_policy": "native_menu",
+      "tie_break": "candidate_tie_break_keys ascending"
+    },
+    "toolhop": {
+      "role": "descriptive_reference_label_stress_only",
+      "metrics": [
+        "ReferenceToolRecall@1",
+        "ReferenceToolRecall@5",
+        "ReferenceToolRecall@10",
+        "ReferenceAllTools@10",
+        "ReferenceIDMRR@10"
+      ],
+      "candidate_policy": "pooled_reference_instances",
+      "tie_break": "tool_id ascending",
+      "sensitivity": {
+        "name": "exact_document_equivalence",
+        "group_key": "document_sha256 = SHA256(canonical name/description/parameters text UTF8)",
+        "ranking": "collapse ranked IDs by document group, retain first occurrence of each group",
+        "gold": "deduplicate original positive IDs into document groups",
+        "recall_denominator": "number of unique gold document groups",
+        "do_not": "expand equivalent_positives and use expanded ID count as denominator",
+        "boundary": "identical documentation only; not same function name or inferred semantic equivalence"
+      }
+    }
+  },
+  "bm25": {
+    "k1": 1.5,
+    "b": 0.75,
+    "idf": "positive_Robertson",
+    "tokenizer": "lowercase regex [a-z0-9]+",
+    "native_menu_idf": "per query original candidate menu only"
+  },
+  "baselines": [
+    "BM25",
+    "pretrained_e5",
+    "pretrained_bge",
+    "pretrained_qwen"
+  ],
+  "stages": [
+    "S0",
+    "S1",
+    "S3",
+    "S5"
+  ],
+  "excluded_stages": [
+    "S2",
+    "S4"
+  ],
+  "confirmation_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "no_dataset_score_averaging": true,
+  "no_agent_execution_claim": true
+}
